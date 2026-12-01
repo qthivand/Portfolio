@@ -1,0 +1,156 @@
+/* =====================================================================
+   _base.css — couche commune à tous les thèmes
+   ---------------------------------------------------------------------
+   style.css contient pas mal de couleurs "en dur" (rgba(0,240,255,…),
+   #FFD700, etc.). Ce fichier les remplace par des variables pour que
+   chaque thème puisse tout recolorer en changeant seulement :root.
+   Les valeurs par défaut ci-dessous redonnent exactement le style
+   d'origine. Chaque thème importe ce fichier en première ligne.
+   ===================================================================== */
+
+:root {
+  /* teintes dérivées de l'accent principal */
+  --accent-soft:   rgba(0, 240, 255, 0.06);
+  --accent-soft-2: rgba(0, 240, 255, 0.10);
+  --accent-soft-3: rgba(0, 240, 255, 0.20);
+  --accent-line:   rgba(0, 240, 255, 0.30);
+
+  /* teintes dérivées de l'accent secondaire */
+  --accent2-soft: rgba(123, 47, 255, 0.20);
+  --accent2-line: rgba(123, 47, 255, 0.40);
+
+  /* "projet en cours" (jaune) */
+  --warn: #FFD700;
+  --warn-soft: rgba(255, 215, 0, 0.10);
+  --warn-gradient: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+
+  /* texte posé sur un fond d'accent (boutons, badges) */
+  --on-accent: var(--bg-primary);
+
+  /* barre de navigation */
+  --nav-bg: rgba(10, 10, 15, 0.90);
+  --nav-bg-scrolled: rgba(10, 10, 15, 0.95);
+  --nav-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --nav-blur: 10px;
+
+  /* effets */
+  --glow-hover: 0 0 30px rgba(0, 240, 255, 0.5);
+  --card-hover-shadow: var(--glow-primary);
+  --card-hover-lift: -5px;
+  --alert-bg: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(123, 47, 255, 0.1));
+
+  /* formes */
+  --bw: 1px;          /* épaisseur des bordures de cartes */
+  --r-card-lg: 16px;  /* grandes cartes */
+  --r-card: 12px;     /* cartes */
+  --r-ctrl: 8px;      /* boutons, liens, images */
+  --r-tag: 4px;       /* tags */
+  --r-pill: 20px;     /* pastilles */
+}
+
+/* ---------- Navbar : neutralise les styles inline posés par script.js ---------- */
+.navbar {
+  background: var(--nav-bg) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(var(--nav-blur));
+  -webkit-backdrop-filter: blur(var(--nav-blur));
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html.is-scrolled .navbar {
+  background: var(--nav-bg-scrolled) !important;
+  box-shadow: var(--nav-shadow) !important;
+}
+
+.sous-menu li a:hover { background: var(--accent-soft-2); }
+
+/* ---------- Boutons ---------- */
+.btn-primary { color: var(--on-accent); }
+.btn-primary:hover { box-shadow: var(--glow-hover); }
+
+/* ---------- Hero ---------- */
+/* l'animation d'entrée reste active après coup (fill "both"), ce qui empêche
+   le flou "verre dépoli" (backdrop-filter) de voir le fond : on la libère à la fin */
+.hero-visual { animation-fill-mode: backwards; }
+.info-item { background: var(--accent-soft); }
+.info-item:hover { background: var(--accent-soft-2); }
+.stage-alert { background: var(--alert-bg); }
+
+/* ---------- Tags ---------- */
+.tag,
+.comp-tag {
+  background: var(--accent-soft-2);
+  border-color: var(--accent-line);
+}
+
+.tech-tag {
+  background: var(--accent2-soft);
+  border-color: var(--accent2-line);
+}
+
+/* ---------- Liens documents ---------- */
+.doc-link { background: var(--accent-soft-2); }
+.doc-link:hover { background: var(--accent-soft-3); }
+
+/* ---------- Projet en cours ---------- */
+.status-badge {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.status-dot { background: var(--warn); }
+
+.project-featured-badge { color: var(--on-accent); }
+.current-project .project-featured-badge { background: var(--warn-gradient) !important; }
+
+/* ---------- Déroulants ---------- */
+.deroulant-btn:hover,
+.deroulant[open] > .deroulant-btn { background-color: var(--accent-soft); }
+
+/* ---------- Survol des cartes ----------
+   !important car script.js pose un transform inline sur les cartes
+   (animation d'apparition), ce qui bloquait l'effet de survol. */
+.skill-card:hover,
+.project-card:hover,
+.passion-item:hover,
+.contact-card:hover {
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(var(--card-hover-lift)) !important;
+}
+
+/* ---------- Bordures & arrondis ---------- */
+.info-card,
+.featured-project,
+.skill-card,
+.project-card,
+.timeline-content,
+.contact-card,
+.contact-intro,
+.passion-item { border-width: var(--bw); }
+
+.info-card,
+.featured-project { border-radius: var(--r-card-lg); }
+
+.skill-card,
+.project-card,
+.timeline-content,
+.contact-card,
+.contact-intro,
+.passion-item,
+.stage-alert { border-radius: var(--r-card); }
+
+.btn,
+.doc-link,
+.deroulant-btn,
+.sous-menu,
+.project-image,
+.info-item,
+.project-image-placeholder { border-radius: var(--r-ctrl); }
+
+.tag,
+.comp-tag,
+.tech-tag,
+.project-label { border-radius: var(--r-tag); }
+
+.label,
+.project-featured-badge { border-radius: var(--r-pill); }

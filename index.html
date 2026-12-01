@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quentin Thivand - Portfolio GEII</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
+  <link href="/themes/ide.css" rel="stylesheet" type="text/css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -71,7 +72,7 @@
         </div>
         
         <div class="cta-container">
-          <a href="/pdf/Cv ThivandQuentin.pdf" target="_blank" class="btn btn-primary">
+          <a href="/docs/CV_Quentin_Thivand.pdf" target="_blank" class="btn btn-primary">
             <span class="btn-icon">📄</span>
             <span>Télécharger mon CV</span>
             <span class="btn-arrow">→</span>
@@ -418,7 +419,7 @@
                 </div>
 
                 <div class="project-docs">
-                  <a href="/pdf/portfolio_BOITENOIRE.pdf" target="_blank" class="doc-link">
+                  <a href="/docs/boite-noire.pdf" target="_blank" class="doc-link">
                     <span class="doc-icon">📄</span>
                     <span>Portfolio complet du projet</span>
                   </a>
@@ -433,7 +434,7 @@
 
           <div class="project-featured-visual">
             <div class="project-image">
-              <img src="PhotoBN.png" alt="Boîte noire moto" />
+              <img src="images/boite-noire.jpg" alt="Boîte noire moto" />
 
               <p class="video-caption">Démonstration du système avec affichage LED et détection d'inclinaison</p>
             </div>
@@ -499,7 +500,7 @@
 
           <div class="project-featured-visual">
             <div class="project-image">
-              <img src="bras_robot.jpg" alt="Bras robot fait maison" />
+              <img src="images/bras-robot.jpg" alt="Bras robot fait maison" />
             </div>
           </div>
         </div>
@@ -561,7 +562,7 @@
 
           <div class="project-featured-visual">
             <div class="project-image">
-              <img src="adm_screenshot.png" alt="Interface ADM - Gestion documentaire" />
+              <img src="images/adm-pdm.png" alt="Interface ADM - Gestion documentaire" />
             </div>
           </div>
         </div>
@@ -585,7 +586,7 @@
                 <li>Système de sécurité</li>
               </ul>
               <div class="project-docs">
-                <a href="/pdf/Projet_Sae_RFID_Thivand_Buisson.zip" target="_blank" class="doc-link" download>
+                <a href="/docs/serrure-rfid.zip" target="_blank" class="doc-link" download>
                   <span class="doc-icon">📁</span>
                   <span>Dossier d'étude</span>
                 </a>
@@ -610,7 +611,7 @@
                 <li>Traitement du signal audio</li>
               </ul>
               <div class="project-docs">
-                <a href="/pdf/PrjBassBoost_Elec_2024-2025_THIVAND_DELIEUVIN.pdf" target="_blank" class="doc-link">
+                <a href="/docs/bass-boost.pdf" target="_blank" class="doc-link">
                   <span class="doc-icon">📄</span>
                   <span>Document d'étude</span>
                 </a>
@@ -635,7 +636,7 @@
                 <li>Tests de performance</li>
               </ul>
               <div class="project-docs">
-                <a href="/pdf/compte rendu saé amplis audio.pdf" target="_blank" class="doc-link">
+                <a href="/docs/amplis-audio.pdf" target="_blank" class="doc-link">
                   <span class="doc-icon">📄</span>
                   <span>Document d'étude</span>
                 </a>
@@ -682,7 +683,7 @@
                 <li>Automatisation</li>
               </ul>
               <div class="project-image">
-                <img src="FPGA.png" alt="Système d'arrosage automatique" loading="lazy" />
+                <img src="images/arrosage-fpga.png" alt="Système d'arrosage automatique" loading="lazy" />
               </div>
             </div>
           </details>
@@ -704,7 +705,7 @@
                 <li>Affichage numérique</li>
               </ul>
               <div class="project-image">
-                <img src="thermo2.jpg" alt="Thermomètre digital" loading="lazy" />
+                <img src="images/thermometre.jpg" alt="Thermomètre digital" loading="lazy" />
               </div>
             </div>
           </details>
@@ -934,11 +935,11 @@
         </div>
         
         <div class="contact-cta">
-          <a href="/pdf/Cv ThivandQuentin.pdf" target="_blank" class="btn btn-primary">
+          <a href="/docs/CV_Quentin_Thivand.pdf" target="_blank" class="btn btn-primary">
             <span class="btn-icon">📄</span>
             <span>Télécharger mon CV</span>
           </a>
-          <a href="/pdf/portfolio_BOITENOIRE.pdf" target="_blank" class="btn btn-secondary">
+          <a href="/docs/boite-noire.pdf" target="_blank" class="btn btn-secondary">
             <span class="btn-icon">📄</span>
             <span>Voir mon portfolio complet</span>
           </a>
@@ -971,5 +972,10 @@
   </footer>
 
   <script type="module" src="script.js"></script>
+  <script type="module">
+    import '/themes/_base.js';
+    import init from '/themes/ide.js';
+    init();
+  </script>
 </body>
 </html>

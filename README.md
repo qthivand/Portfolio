@@ -1,27 +1,40 @@
-# HTML, CSS, JS (Auto Refresh)
+# Portfolio — Quentin Thivand
 
-This template is a starter for building a website with HTML, CSS and JS, powered by [Vite](https://vitejs.dev/). HTML provides the basic structure, CSS controls formatting, and JavaScript controls the behavior of different elements.
+Portfolio personnel d'étudiant en **BUT GEII** (Génie Électrique et Informatique Industrielle),
+parcours **Électronique et Systèmes Embarqués**, à l'IUT d'Annecy.
 
-Hit run to see this project in action. It will auto-refresh as you edit the HTML, CSS and JS files.
+🔗 **Site en ligne : [portfolioqt.netlify.app](https://portfolioqt.netlify.app/)**
 
-## Disable Auto Refresh
+## Contenu
 
-If you find the auto refresh getting in your way, go to [vite.config.js](./vite.config.js) and update it set `hmr` to false to disable hot module reloading (HMR). The full config will look like this:
+- **À propos** : parcours, centres d'intérêt
+- **Compétences** : électronique, systèmes embarqués (STM32, FPGA), programmation, CAO, réseaux
+- **Projets** : boîte noire moto (SAE), bras robot fait maison, gestionnaire documentaire ADM, et d'autres projets d'électronique
+- **Parcours** : formation et stages
+- **Contact**, avec le CV en téléchargement
 
-```js
-export default defineConfig({
-  plugins: [],
-  server: {
-    host: '0.0.0.0',
-    hmr: false, // Change this line to `false` disable auto-refreshing.
-  }
-})
+## Structure
+
+```
+├── index.html          page principale
+├── style.css           styles de base
+├── script.js           animations et interactions
+├── themes/             thème « IDE » (couleurs façon éditeur de code, onglets, barre d'état)
+├── images/             photos et captures des projets
+└── docs/               CV, dossiers et rapports de projets (PDF)
 ```
 
-## Packages
+## Lancer en local
 
-Because this template uses Vite to build your code, you can add install and use npm packages. Simple open the Packager tool to search and manage your packages.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Puis ouvrir l'adresse affichée (par défaut http://localhost:5173).
 
-Check out [the vite docs](https://vitejs.dev) to learn more about configuring a frontend application.
+Build de production : `npm run build` (le dossier `docs/` est copié dans `dist/`).
+
+## Technologies
+
+HTML, CSS, JavaScript, [Vite](https://vitejs.dev/).
